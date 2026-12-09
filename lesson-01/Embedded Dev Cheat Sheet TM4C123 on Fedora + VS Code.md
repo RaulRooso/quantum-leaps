@@ -103,6 +103,7 @@ Memory is **little-endian**: bytes `00 80 00 20` are the value `0x20008000`.
 | `info line main` | Address range of a source line |
 | `info symbol 0x60` | Which function/symbol contains an address |
 | `list` | Show source around the current line |
+| `set disassemble-next-line on` | show disasembly whre debug is currently at line |
 
 ### Talking to OpenOCD (the debug server)
 
