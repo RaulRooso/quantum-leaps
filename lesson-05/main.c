@@ -5,6 +5,8 @@
 #define GPIOF_DEN (*((unsigned int *)(GPIOF_BASE + 0x51CU))) // digital enable
 #define GPIOF_DATA (*((unsigned int *)(GPIOF_BASE + 0x3FCU)))
 
+#define GPIO_PORTB_DATA_R       (*((volatile uint32_t *)0x400053FC))
+
 int main(void) {
     RCGCGPIO = 0x20U; // enable clock for GPIO F
     GPIOF_DIR = 0xEU; // Set pins 1,2 and 3 as outputs
@@ -13,7 +15,7 @@ int main(void) {
     while (1){ // infinet loop 
         GPIOF_DATA = 0x02U; // RED LED turning ON by seting bit  to 1
         
-        int counter = 0;
+        int volatile counter = 0;
         
         while (counter < 1000000) {
             ++ counter;

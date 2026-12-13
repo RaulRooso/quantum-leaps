@@ -2,3 +2,5 @@
 *.elf
 *.map
 build/
+lm4f120h5qr.h
+tm4c123gh6pm.h
