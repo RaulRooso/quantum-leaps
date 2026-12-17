@@ -97,7 +97,7 @@ Memory is **little-endian**: bytes `00 80 00 20` are the value `0x20008000`.
 
 | Command | What it does |
 | --- | --- |
-| 'set disassemble-next-line on' | eash stopped step is shown in debug console |
+| `set disassemble-next-line on` | eash stopped step is shown in debug console |
 | `disassemble main` | Instructions of `main` |
 | `disassemble /r main` | Plus the raw machine-code bytes |
 | `disassemble /s main` | Interleaved with your C source lines |
