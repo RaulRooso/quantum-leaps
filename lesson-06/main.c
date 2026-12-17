@@ -1,34 +1,19 @@
 #include <stdint.h>
 #include "tm4c123gh6pm.h"
 
+#define LED_RED     (1U << 1)
+#define LED_BLUE    (1U << 2)
+#define LED_GREEN   (1U << 3)
+
 int main() {
-    unsigned int a = 0x5A5A5A5A;
-    unsigned int b = 0xDEADBEEF;
-    unsigned int c;
 
-    c = a | b;  // OR
-    c = a & b;  // AND
-    c = a ^ b;  // exclusive OR
-    c = ~b;     // NOT
-    c = b >> 1; // right-shift
-    c = b << 3; // left-shift
+    SYSCTL_RCGCGPIO_R |= (1U << 5); // enable clock for GPIO F
+    GPIO_PORTF_DIR_R |= (LED_RED | LED_BLUE | LED_GREEN); // Set pins 1,2 and 3 as outputs
+    GPIO_PORTF_DEN_R |= (LED_RED | LED_BLUE | LED_GREEN); // set the GPIO digital function
 
-    int x = 1024;
-    int y = -1024;
-    int z;
-
-    z = x >> 3;
-    z = y >> 3;
-
-
-
-
-    SYSCTL_RCGCGPIO_R = 0x20U; // enable clock for GPIO F
-    GPIO_PORTF_DIR_R = 0xEU; // Set pins 1,2 and 3 as outputs
-    GPIO_PORTF_DEN_R = 0xEU; // set the GPIO digital function
-
+    GPIO_PORTF_DATA_R |= LED_BLUE;
     while (1){ // infinet loop 
-        GPIO_PORTF_DATA_R = 0x02U; // RED LED turning ON by seting bit  to 1
+        GPIO_PORTF_DATA_R |= LED_RED ; // RED LED turning ON by seting bit  to 1
         
         int volatile counter = 0;
         
@@ -36,7 +21,7 @@ int main() {
             ++ counter;
         }
         
-        GPIO_PORTF_DATA_R = 0x00U; // RED LED turning OFF by seting bit  to 0
+        GPIO_PORTF_DATA_R &= ~LED_RED; // RED LED turning OFF by seting bit  to 0
         
         counter = 0;
         
