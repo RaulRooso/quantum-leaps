@@ -28,6 +28,30 @@ int main() {
         while (counter < 1000000) {
             ++ counter;
         }
+
+        GPIO_PORTF_DATA_R |= LED_GREEN; // Green LED turning ON by seting bit  to 1
+        
+        counter = 0;
+        
+        while (counter < 1000000) {
+            ++ counter;
+        }
+
+        // GPIO_PORTF_DATA_R &= ~LED_BLUE; // Blue LED turning OFF by seting bit  to 0
+        
+        // counter = 0;
+        
+        // while (counter < 1000000) {
+        //     ++ counter;
+        // }
+
+        GPIO_PORTF_DATA_R &= ~LED_GREEN; // Green LED turning OFF by seting bit  to 0
+        
+        counter = 0;
+        
+        while (counter < 1000000) {
+            ++ counter;
+        }
     }
     return 0;
 }
